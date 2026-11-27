@@ -224,7 +224,11 @@ Users never need a key. A key, if used, is set once by the owner in the server `
 
 After 20 failed login or register attempts from one address in 15 minutes, further attempts get a `429` response. This slows down password guessing. Successful logins are not counted. The limit can be changed with `LOGIN_ATTEMPT_LIMIT`.
 
-## Deployment notes
+## Deploy with one click (Render Blueprint)
+
+`render.yaml` in this repository describes the whole deployment: the API (with the live Socket.IO updates) and the website. First create a free MongoDB Atlas database, allow access from anywhere (`0.0.0.0/0`) under Network Access and copy its connection string. Then on [render.com](https://render.com) choose **New, Blueprint**, pick this repository and click **Apply**. Render asks for `MONGODB_URI`: paste the connection string. It generates `JWT_SECRET` itself. The website will be at `https://kunalsoni-shiptrack.onrender.com`. The service names in `render.yaml` must be free on Render; if one is taken, change the name and the two addresses that use it.
+
+## Deployment notes (manual steps)
 
 The app is three parts: database, API, website.
 

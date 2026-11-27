@@ -1,0 +1,40 @@
+# Render Blueprint: deploys ShipTrack (backend API + website) straight from this repository.
+# On render.com choose New, Blueprint, pick this repository, then Apply.
+#
+# ShipTrack needs a MongoDB database. Create a free one on mongodb.com (MongoDB Atlas), allow
+# access from anywhere (0.0.0.0/0) under Network Access, and paste its connection string when
+# Render asks for MONGODB_URI. It is a secret, so it is not written in this file.
+services:
+  # ---- Backend API (also serves the live Socket.IO updates) ----
+  - type: web
+    name: kunalsoni-shiptrack-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true # Render creates a long random secret; you never see or paste it
+      - key: MONGODB_URI
+        sync: false # Render asks you for this value when you apply the Blueprint
+      - key: CLIENT_URL
+        value: https://kunalsoni-shiptrack.onrender.com # the website below: only it may call the API
+
+  # ---- Website (React, built to static files) ----
+  - type: web
+    name: kunalsoni-shiptrack
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://kunalsoni-shiptrack-api.onrender.com # the API above
+    routes:
+      - type: rewrite # lets a page refresh work in a single-page app
+        source: /*
+        destination: /index.html

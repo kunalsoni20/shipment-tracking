@@ -45,6 +45,11 @@ async function startLocalMongo() {
 
 export async function connectDb() {
   let uri = process.env.MONGODB_URI;
+  // On a host, falling back to a local MongoDB would try to download one and lose all data on
+  // restart. Stop with a clear message instead. (MONGO_IN_MEMORY is only used by the tests.)
+  if (!uri && process.env.NODE_ENV === 'production' && process.env.MONGO_IN_MEMORY !== '1') {
+    throw new Error('MONGODB_URI must be set in production. Create a free MongoDB Atlas database and set its connection string.');
+  }
   if (!uri) {
     console.log('MONGODB_URI is not set, starting a local MongoDB (the first run downloads it, please wait)...');
     uri = await startLocalMongo();
