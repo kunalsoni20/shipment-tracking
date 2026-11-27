@@ -1,0 +1,17 @@
+/* Colours of the public website pages for this project. */
+:root {
+  --site-dark: #12263f;        /* menu, hero and page title background */
+  --site-brand: #1f6feb;       /* headings accents, links, step numbers */
+  --site-accent: #1f6feb;      /* main button */
+  --site-accent-ink: #ffffff;  /* text on the main button */
+  --site-hero-accent: #8ab8ff; /* small label above the hero title */
+  --site-soft: #f1f5fb;        /* light section background */
+}
+
+/* Tracking box in the home page hero (only this project has one). */
+.site-trackbox { display: flex; gap: 10px; max-width: 520px; margin: 28px auto 0; }
+.site-trackbox input { flex: 1; min-width: 0; font: inherit; padding: 12px 14px; border-radius: 10px; border: 2px solid transparent; color: #1d2530; background: #fff; }
+.site-trackbox input:focus { outline: 3px solid var(--site-hero-accent); outline-offset: 1px; }
+@media (max-width: 480px) {
+  .site-trackbox { flex-direction: column; }
+}
