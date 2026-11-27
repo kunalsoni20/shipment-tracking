@@ -1,7 +1,8 @@
 // One small helper for every call to the backend.
 
 // Empty in development (the Vite proxy forwards /api). Set VITE_API_URL when the API is hosted elsewhere.
-export const API_URL = import.meta.env.VITE_API_URL || '';
+// A slash at the end of the address is removed, so "https://api.example.com/" also works.
+export const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
 // The login token is kept in localStorage so the user stays logged in after a page refresh.
 export function getToken() {

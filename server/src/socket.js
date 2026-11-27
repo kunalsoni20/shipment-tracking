@@ -13,7 +13,9 @@ import { toPublic } from './models/Shipment.js';
 let io = null;
 
 export function initSocket(httpServer) {
-  io = new Server(httpServer, { cors: { origin: process.env.CLIENT_URL || true } });
+  // A slash at the end of CLIENT_URL is removed, because browsers send the address without one.
+  const origin = process.env.CLIENT_URL ? process.env.CLIENT_URL.replace(/\/+$/, '') : true;
+  io = new Server(httpServer, { cors: { origin } });
 
   io.on('connection', (socket) => {
     // Logged-in users send their token when connecting. Visitors send nothing.
